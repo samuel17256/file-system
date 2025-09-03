@@ -2,8 +2,6 @@ const fs=require("fs");
 const pathName=require("./users.json")
 
 
-//8:Json file manager
-//function to add a new user
 function addUser(name,email){
     if(!name || !email){
         console.log("name and email require!")
@@ -27,15 +25,7 @@ function addUser(name,email){
 // addUser("peter","peter@gmail.com")
 // addUser("muplang","muplang@gmail.com")
 
-//function update  user's email
 function updateUserEmail(name,newEmail){
-    // const emailUpdate=pathName.findIndex(user=>user.name === name);
-    // if(emailUpdate === -1){
-    //     console.log("user not found")
-    //     return;
-    // }
-    // pathName[emailUpdate].email=newEmail;
-    
     let foundUser=false
     for (let user of pathName){
         if(user.name === name){
@@ -55,7 +45,6 @@ function updateUserEmail(name,newEmail){
 // updateUserEmail("pete","peter2@gmail.com")
 
 
-//function to delete a user by id
 function deleteUserById(userId){
     for (let i=0; i < pathName.length; i++){
         if(pathName[i].id === userId){
@@ -68,7 +57,6 @@ function deleteUserById(userId){
 }
 // deleteUserById(2)
 
-//function to read all users
 function readAllUsers(){
    const getUsers= fs.readFileSync("users.json");
    console.log("these are my users", getUsers.toString());

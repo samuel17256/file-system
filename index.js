@@ -1,34 +1,59 @@
 const fs=require("fs");
 
-//1: creating and writing to a file with a list of 5 student names
 const studentList=["promise","barnabas","unique","nanbam","peter"]
+try{
 fs.writeFileSync("students.txt", studentList.join("\n"));
 // console.log("file created and students list added successfully")
-// fs.writeFileSync("students.txt", "studentList:\npromise\nbarnabas\nunique\nnanbam\npeter")
+}catch(err){
+    console.error("Error creating file:", err);
+}
 
-//2:appending data to the file
-fs.appendFileSync("students.txt", "\njoshua\nchinemerem");
-// console.log("students appended successfully");
+try{
+   fs.appendFileSync("students.txt", "\njoshua\nchinemerem");
+   // console.log("students appended successfully");
+}catch(err){
+    console.error("Error appending to file:", err);
+}
 
-//3:reading and printing each student name on the console
-const studentsContent=fs.readFileSync("students.txt");
+
+try{
+    const studentsContent=fs.readFileSync("students.txt");
 // console.log(studentsContent.toString());
+}catch(err){
+    console.error("Error reading file:", err);
+}
 
-//4:file renaming
-fs.renameSync("students.txt","web2.txt")
-// console.log("file renamed successfully")
+try{
+    fs.renameSync("students.txt","web2.txt")
+   // console.log("file renamed successfully")
+}catch(err){
+    console.error("Error renaming file:", err);
+}
 
-//5:copying a file and make another copy with different file name
-fs.copyFileSync("web2.txt","web2-advance.txt")
-// console.log("file copied successfully")
+try{
+    fs.copyFileSync("web2.txt","web2-advance.txt")
+   // console.log("file copied successfully")
+}catch(err){
+    console.error("Error copying file:", err);
+}
 
-//6:deleting a file
-fs.unlinkSync("web2-advance.txt")
+try{
+    fs.unlinkSync("web2-advance.txt")
 // console.log("file deleted successfully")
-fs.unlinkSync("web3.txt")
+}catch(err){
+    console.error("Error deleting file:", err);
+}
 
-//7:creating a folder and moving file in a folder
-fs.mkdirSync("backup", {recursive:true});
-// console.log("folder created successfully")
-fs.renameSync("web2.txt","backup/web2.txt")
-// console.log("file moved successfully")
+try{
+    fs.mkdirSync("backup");
+   // console.log("folder created successfully");
+}catch(err){
+    console.error("Error creating folder:", err);
+}
+
+try{
+    fs.renameSync("web2.txt","backup/web2.txt");
+   // console.log("file moved successfully");
+}catch(err){
+    console.error("Error moving file:", err);
+}
