@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "promise",
+    "email": "promise@gmail.com"
+  },
+  {
+    "id": 3,
+    "name": "peter",
+    "email": "peter@gmail.com"
+  },
+  {
+    "id": 4,
+    "name": "muplang",
+    "email": "muplang@gmail.com"
+  }
+]
